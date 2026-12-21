@@ -1,0 +1,24 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Environment Variables & Secrets (CRITICAL: Never commit API keys!)
+.env
+.env.local
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Audio output artifacts
+*.mp3
+*.wav
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

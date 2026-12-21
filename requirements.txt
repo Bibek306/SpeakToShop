@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langchain-groq
+langgraph
+langgraph-checkpoint-sqlite
+python-dotenv
+gradio
+edge-tts
+groq
+fastrtc[vad]
+pydub
+rank-bm25
+numpy

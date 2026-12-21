@@ -1,0 +1,90 @@
+[
+  {
+    "id": "P001",
+    "name": "Premium Cotton Hoodie",
+    "category": "Clothing",
+    "price": 1299,
+    "color": "Black",
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "100% combed cotton fleece",
+    "description": "Heavyweight pullover hoodie with kangaroo pocket and ribbed cuffs.",
+    "in_stock": true
+  },
+  {
+    "id": "P002",
+    "name": "Linen T-Shirt",
+    "category": "Clothing",
+    "price": 449,
+    "color": "White",
+    "sizes": ["M", "L", "XL"],
+    "material": "Pure Cotton Graphic printed",
+    "description": "Classic 100% cotton T-shirt featuring a bold Linen portrait print. Comfortable, durable, and perfect for casual everyday wear.",
+    "in_stock": true
+  },
+  {
+    "id": "P003",
+    "name": "Leather Wallet",
+    "category": "Accessories",
+    "price": 799,
+    "color": "Brown",
+    "sizes": null,
+    "material": "Genuine Leather",
+    "description": "Compact leather wallet with multiple card slots and a spacious cash compartment.",
+    "in_stock": true
+  },
+  {
+    "id": "P004",
+    "name": "Ceramic Coffee Mug",
+    "category": "Home & Kitchen",
+    "price": 249,
+    "color": "White",
+    "sizes": null,
+    "material": "Ceramic",
+    "description": "Minimalist ceramic coffee mug suitable for everyday use at home or work.",
+    "in_stock": true
+  },
+  {
+    "id": "P005",
+    "name": "Classic Wrist Watch",
+    "category": "Accessories",
+    "price": 1499,
+    "color": "Black",
+    "sizes": null,
+    "material": "Stainless Steel",
+    "description": "Classic wrist watch with a sleek design and durable stainless steel case.",
+    "in_stock": false
+  },
+  {
+    "id": "P006",
+    "name": "Cotton Crew T-Shirt",
+    "category": "Clothing",
+    "price": 599,
+    "color": "White",
+    "material": "100% Cotton",
+    "description": "A classic crew-neck tee in soft breathable cotton, perfect for everyday wear.",
+    "sizes": ["S", "M", "L", "XL"],
+    "in_stock": true
+},
+{
+    "id": "P007",
+    "name": "Graphic Print T-Shirt",
+    "category": "Clothing",
+    "price": 799,
+    "color": "Black",
+    "material": "95% Cotton, 5% Elastane",
+    "description": "Relaxed-fit tee with a bold front print, made from a soft cotton-elastane blend for extra stretch.",
+    "sizes": ["S", "M", "L"],
+    "in_stock": true
+},
+{
+    "id": "P008",
+    "name": "Slim Fit V-Neck T-Shirt",
+    "category": "Clothing",
+    "price": 649,
+    "color": "Navy",
+    "material": "Cotton-Modal Blend",
+    "description": "A slim-fit V-neck in a cotton-modal blend, lightweight with a smooth finish.",
+    "sizes": ["M", "L", "XL"],
+    "in_stock": true
+}
+]
