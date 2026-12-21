@@ -122,6 +122,7 @@ RTC_CONFIG = {
     ]
 }
 
+
 def _cart_html() -> str:
     set_session(_call_session["session_id"])
     cart = view_cart.invoke({})
@@ -235,7 +236,7 @@ def handle_call_turn(audio: tuple[int, np.ndarray]):
 
         t0 = time.perf_counter()
         try:
-            transcript = transcribe_array(sample_rate, audio_array)
+            transcript = transcribe_array(audio_array, sample_rate)
         except Exception as e:
             print(f"[ERROR] STT failed: {e!r}")
             return
@@ -295,7 +296,12 @@ with gr.Blocks(theme=THEME, css=CUSTOM_CSS, title="SpeakToShop") as demo:
             gr.HTML('<div class="panel-title">📞 Live Voice Call</div>')
             gr.Markdown("Tap the icon and speak naturally — you can interrupt mid-reply, just like a real call.")
 
-            webrtc = WebRTC(label="SpeakToShop Call", modality="audio", mode="send-receive",rtc_configuration=RTC_CONFIG)
+            webrtc = WebRTC(
+                label="SpeakToShop Call",
+                modality="audio",
+                mode="send-receive",
+                rtc_configuration=RTC_CONFIG,
+            )
             webrtc.stream(
                 fn=ReplyOnPause(handle_call_turn, algo_options=ALGO_OPTIONS),
                 inputs=[webrtc],
