@@ -7,7 +7,7 @@ python-dotenv
 gradio
 edge-tts
 groq
-fastrtc[vad]
+fastrtc[vad]==0.0.34
 pydub
 rank-bm25
 numpy
