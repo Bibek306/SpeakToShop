@@ -1,29 +1,60 @@
-# stt.py
+import io
+import os
+import wave
 import numpy as np
-from scipy.signal import resample_poly
-from faster_whisper import WhisperModel
+from dotenv import load_dotenv
+from groq import Groq
 
-_model = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=4)
+load_dotenv()
 
-def transcribe_array(sample_rate: int, audio_array: np.ndarray) -> str:
-    """Transcribe raw (sample_rate, audio_array) using Groq's whisper-large-v3-turbo API."""
-    if audio_array.dtype != np.int16:
+_client = None
+
+
+def _get_client() -> Groq:
+    global _client
+    if _client is None:
+        api_key = os.getenv("GROQ_API_KEY")
+        if not api_key:
+            raise ValueError("GROQ_API_KEY is not set in environment variables.")
+        _client = Groq(api_key=api_key)
+    return _client
+
+
+def _array_to_wav_bytes(audio_array: np.ndarray, sample_rate: int) -> io.BytesIO:
+    """Convert a numpy audio array into an in-memory WAV file buffer."""
+    # Ensure 1D mono array
+    if audio_array.ndim > 1:
+        audio_array = audio_array.mean(axis=1)
+
+    # Convert float audio (-1.0 to 1.0) to 16-bit PCM int16 if needed
+    if np.issubdtype(audio_array.dtype, np.floating):
         audio_array = np.clip(audio_array, -1.0, 1.0)
-        audio_array = (audio_array * 32767).astype(np.int16)
+        pcm16 = (audio_array * 32767).astype(np.int16)
+    else:
+        pcm16 = audio_array.astype(np.int16)
 
-    segment = AudioSegment(
-        audio_array.tobytes(),
-        frame_rate=sample_rate,
-        sample_width=2,
-        channels=1 if audio_array.ndim == 1 else audio_array.shape[1],
-    )
     buf = io.BytesIO()
-    segment.export(buf, format="wav")
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)  # 16-bit
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm16.tobytes())
+    buf.name = "audio.wav"
+    buf.seek(0)
+    return buf
 
-    response = _client.audio.transcriptions.create(
-        file=("speech.wav", buf.getvalue()),
+
+def transcribe_array(audio_array: np.ndarray, sample_rate: int = 16000) -> str:
+    """Transcribe a numpy audio array using Groq's Whisper API."""
+    if audio_array is None or len(audio_array) == 0:
+        return ""
+
+    wav_buffer = _array_to_wav_bytes(audio_array, sample_rate)
+    client = _get_client()
+
+    transcription = client.audio.transcriptions.create(
+        file=wav_buffer,
         model="whisper-large-v3-turbo",
         response_format="text",
-        language="en",
     )
-    return response.strip() if isinstance(response, str) else response.text.strip()
+    return transcription.strip() if isinstance(transcription, str) else transcription.text.strip()
