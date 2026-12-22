@@ -67,6 +67,7 @@ def transcribe_array(audio_array: np.ndarray, sample_rate: int = 16000) -> str:
     transcription = client.audio.transcriptions.create(
         file=wav_buffer,
         model="whisper-large-v3-turbo",
+        language="en",
         response_format="text",
     )
     return transcription.strip() if isinstance(transcription, str) else transcription.text.strip()
