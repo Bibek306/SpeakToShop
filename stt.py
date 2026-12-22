@@ -66,7 +66,7 @@ def transcribe_array(audio_array: np.ndarray, sample_rate: int = 16000) -> str:
 
     transcription = client.audio.transcriptions.create(
         file=wav_buffer,
-        model="whisper-large-v3-turbo",
+        model="whisper-large-v3",
         language="en",
         response_format="text",
     )
