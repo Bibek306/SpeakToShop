@@ -20,7 +20,7 @@ from tts import synthesize_array
 
 MAX_FAILS = 3
 
-ALGO_OPTIONS = AlgoOptions(audio_chunk_duration=1.0, speech_threshold=0.05)
+ALGO_OPTIONS = AlgoOptions(audio_chunk_duration=0.6, speech_threshold=0.02)
 
 CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&display=swap');
@@ -249,6 +249,7 @@ def _speak(text: str):
 
 
 def handle_call_turn(audio: tuple[int, np.ndarray]):
+    print("[DEBUG] handle_call_turn entered")
     # Prevent FastRTC timeout resets from re-entering an active turn
     if not _turn_lock.acquire(blocking=False):
         print("[DEBUG] Skipping overlapping turn — previous turn still running.")
