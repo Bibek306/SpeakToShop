@@ -21,10 +21,17 @@ def _get_client() -> Groq:
 
 
 def _array_to_wav_bytes(audio_array: np.ndarray, sample_rate: int) -> io.BytesIO:
-    """Convert a numpy audio array into an in-memory WAV file buffer."""
-    # Ensure 1D mono array
+    """Convert a numpy audio array (1D, (1, N), or (N, C)) into a 16-bit mono WAV buffer."""
+    audio_array = np.asarray(audio_array)
+
     if audio_array.ndim > 1:
-        audio_array = audio_array.mean(axis=1)
+        # Handle FastRTC shape (1, N) vs standard (N, channels)
+        if audio_array.shape[0] <= 2 and audio_array.shape[1] > audio_array.shape[0]:
+            audio_array = audio_array.mean(axis=0)
+        else:
+            audio_array = audio_array.mean(axis=1)
+
+    audio_array = audio_array.flatten()
 
     # Convert float audio (-1.0 to 1.0) to 16-bit PCM int16 if needed
     if np.issubdtype(audio_array.dtype, np.floating):
@@ -46,7 +53,12 @@ def _array_to_wav_bytes(audio_array: np.ndarray, sample_rate: int) -> io.BytesIO
 
 def transcribe_array(audio_array: np.ndarray, sample_rate: int = 16000) -> str:
     """Transcribe a numpy audio array using Groq's Whisper API."""
-    if audio_array is None or len(audio_array) == 0:
+    if audio_array is None or audio_array.size == 0:
+        return ""
+
+    # Skip tiny clips (< 0.1s) so Groq doesn't return 400 audio_too_short
+    duration_sec = np.asarray(audio_array).size / float(sample_rate)
+    if duration_sec < 0.1:
         return ""
 
     wav_buffer = _array_to_wav_bytes(audio_array, sample_rate)
