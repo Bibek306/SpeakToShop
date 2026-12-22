@@ -2,6 +2,7 @@
 voice_pipeline.py — SpeakToShop: colorful call-only interface with live cart.
 """
 
+import os
 import threading
 import time
 import uuid
@@ -115,12 +116,34 @@ THEME = gr.themes.Soft(
     font=gr.themes.GoogleFont("Work Sans"),
 )
 
-RTC_CONFIG = {
-    "iceServers": [
-        {"urls": ["stun:stun.l.google.com:19302"]},
-        {"urls": ["stun:stun1.l.google.com:19302"]},
-    ]
-}
+if os.getenv("TURN_USERNAME") and os.getenv("TURN_PASSWORD"):
+    RTC_CONFIG = {
+        "iceServers": [
+            {"urls": "stun:stun.relay.metered.ca:80"},
+            {
+                "urls": "turn:standard.relay.metered.ca:80",
+                "username": os.environ["TURN_USERNAME"],
+                "credential": os.environ["TURN_PASSWORD"],
+            },
+            {
+                "urls": "turn:standard.relay.metered.ca:80?transport=tcp",
+                "username": os.environ["TURN_USERNAME"],
+                "credential": os.environ["TURN_PASSWORD"],
+            },
+            {
+                "urls": "turns:standard.relay.metered.ca:443?transport=tcp",
+                "username": os.environ["TURN_USERNAME"],
+                "credential": os.environ["TURN_PASSWORD"],
+            },
+        ]
+    }
+else:
+    RTC_CONFIG = {
+        "iceServers": [
+            {"urls": ["stun:stun.l.google.com:19302"]},
+            {"urls": ["stun:stun1.l.google.com:19302"]},
+        ]
+    }
 
 
 def _cart_html() -> str:
