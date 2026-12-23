@@ -35,3 +35,16 @@ SpeakToShop/
 ├── .dockerignore
 ├── requirements.txt
 └── README.md
+
+## Live Demo
+
+Try it here: [speaktoshop.onrender.com/ui](https://speaktoshop.onrender.com/ui)
+
+## Quick Start (Local)
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env   # add your GROQ_API_KEY
+uvicorn app:app --reload

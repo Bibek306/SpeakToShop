@@ -22,3 +22,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# SQLite runtime database
+data/speaktoshop.db
