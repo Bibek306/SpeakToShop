@@ -82,8 +82,8 @@ def _cart_html() -> str:
 
     chips = "".join(
         f'<div class="cart-chip">'
-        f'<span><span class="qty">{i["quantity"]}x</span> {i["name"]}</span>'
-        f'<span><b>{i["price"] * i["quantity"]} rupees</b></span>'
+        f'<span style="color:#292524 !important;"><span class="qty">{i["quantity"]}x</span> {i["name"]}</span>'
+        f'<span style="color:#292524 !important;"><b>{i["price"] * i["quantity"]} rupees</b></span>'
         f"</div>"
         for i in cart["items"]
     )
